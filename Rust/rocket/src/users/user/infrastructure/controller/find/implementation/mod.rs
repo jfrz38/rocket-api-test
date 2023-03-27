@@ -1,0 +1,2 @@
+pub mod user_finder_controller_impl;
+pub use user_finder_controller_impl::UserFinderControllerImpl;
