@@ -1,0 +1,2 @@
+pub mod user_creator_repository_trait;
+pub use user_creator_repository_trait::UserCreatorRepository;

@@ -1,0 +1,3 @@
+pub mod user_creator_repository_mongodb;
+
+pub use user_creator_repository_mongodb::UserCreatorRepositoryMongoDbImpl;

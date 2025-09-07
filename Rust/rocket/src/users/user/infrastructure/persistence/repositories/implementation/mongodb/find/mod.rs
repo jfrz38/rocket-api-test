@@ -1,0 +1,3 @@
+pub mod user_finder_repository_mongodb;
+
+pub use user_finder_repository_mongodb::UserFinderRepositoryMongoDbImpl;
