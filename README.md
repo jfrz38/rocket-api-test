@@ -1,8 +1,5 @@
-# Rust Rocket API Demo
+# 🦀 Rust Rocket API Demo
 
 Proyecto de prueba en **Rust** usando el framework [Rocket](https://rocket.rs/).  
 
-La API es muy sencilla y el objetivo principal era experimentar con:
-
-- **Rocket** para levantar endpoints rápidos.
-- Intento de **inversión de dependencias** implementada manualmente.
+API muy sencilla (no tiene ninguna implementación real ni uso de servicios externos como DBs) con el objetivo principal era experimentar con **Rocket** e intentar  **invertir dependencias** manualmente.
