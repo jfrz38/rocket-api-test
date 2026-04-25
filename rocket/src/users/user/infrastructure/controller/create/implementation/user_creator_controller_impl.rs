@@ -1,7 +1,11 @@
-use rocket::{post, serde::json::Json};
+use rocket::{post, response::status::BadRequest, serde::json::Json};
 
 use crate::users::user::{
-    application::create::user_creator_service::UserCreatorService, domain::dto::UserDto,
+    application::create::user_creator_service::UserCreatorService,
+    domain::{
+        dto::UserDto,
+        vo::{EmailVo, UsernameVo},
+    },
     infrastructure::controller::create::UserCreatorController,
 };
 
@@ -19,6 +23,16 @@ impl<S: UserCreatorService> UserCreatorController for UserCreatorControllerImpl<
 pub fn create_user(
     user_creator_controller: &rocket::State<Box<dyn UserCreatorController>>,
     user: Json<UserDto>,
-) -> String {
-    user_creator_controller.create_user(user.into_inner())
+) -> Result<String, BadRequest<String>> {
+    let user = user.into_inner();
+    let username = UsernameVo::new(user.username)
+        .map_err(|error| BadRequest(String::from(error.message())))?;
+    let email =
+        EmailVo::new(user.email).map_err(|error| BadRequest(String::from(error.message())))?;
+
+    Ok(user_creator_controller.create_user(UserDto {
+        username: username.username,
+        password: user.password,
+        email: email.email,
+    }))
 }

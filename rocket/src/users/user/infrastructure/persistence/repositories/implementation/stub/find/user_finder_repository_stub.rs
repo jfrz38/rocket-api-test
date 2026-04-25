@@ -1,8 +1,5 @@
 use crate::users::user::{
-    domain::{
-        dto::UserDto,
-        vo::{EmailVo, UsernameVo},
-    },
+    domain::{dto::UserDto, vo::UserSearchVo},
     infrastructure::persistence::repositories::interface::find::UserFinderRepository,
 };
 
@@ -17,11 +14,18 @@ impl UserFinderRepository for UserFinderRepositoryStubImpl {
         format!("user {} from the stub repository", id)
     }
 
-    fn get_user_by_username_or_email(&self, username: UsernameVo, email: EmailVo) -> UserDto {
-        UserDto {
-            username: String::from(username.username + "VO"),
-            password: String::from("password"),
-            email: String::from(email.email + "VO"),
+    fn get_user_by_username_or_email(&self, search: UserSearchVo) -> UserDto {
+        match search {
+            UserSearchVo::Email(email) => UserDto {
+                username: String::from("stub-user"),
+                password: String::from("password"),
+                email: String::from(email.email + "VO"),
+            },
+            UserSearchVo::Username(username) => UserDto {
+                username: String::from(username.username + "VO"),
+                password: String::from("password"),
+                email: String::from("stub@example.com"),
+            },
         }
     }
 }

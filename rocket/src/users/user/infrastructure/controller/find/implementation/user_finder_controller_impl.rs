@@ -1,12 +1,9 @@
 use crate::users::user::{
     application::find::UserFinderService,
-    domain::{
-        dto::UserDto,
-        vo::{EmailVo, UsernameVo},
-    },
+    domain::{dto::UserDto, vo::UserSearchVo},
     infrastructure::controller::find::UserFinderController,
 };
-use rocket::{get, serde::json::Json};
+use rocket::{get, response::status::BadRequest, serde::json::Json};
 
 pub struct UserFinderControllerImpl<S: UserFinderService> {
     pub service: S,
@@ -21,8 +18,8 @@ impl<S: UserFinderService> UserFinderController for UserFinderControllerImpl<S> 
         self.service.get_one_user(id)
     }
 
-    fn get_user_by_username_or_email(&self, username: UsernameVo, email: EmailVo) -> UserDto {
-        self.service.get_user_by_username_or_email(username, email)
+    fn get_user_by_username_or_email(&self, search: UserSearchVo) -> UserDto {
+        self.service.get_user_by_username_or_email(search)
     }
 }
 
@@ -45,13 +42,11 @@ pub fn get_one_user(
 pub fn get_user_by_username_or_email(
     user_finder_controller: &rocket::State<Box<dyn UserFinderController>>,
     username: String,
-) -> Json<UserDto> {
-    Json(user_finder_controller.get_user_by_username_or_email(
-        UsernameVo {
-            username: username.clone(),
-        },
-        EmailVo {
-            email: username.clone(),
-        },
+) -> Result<Json<UserDto>, BadRequest<String>> {
+    let search =
+        UserSearchVo::new(username).map_err(|error| BadRequest(String::from(error.message())))?;
+
+    Ok(Json(
+        user_finder_controller.get_user_by_username_or_email(search),
     ))
 }

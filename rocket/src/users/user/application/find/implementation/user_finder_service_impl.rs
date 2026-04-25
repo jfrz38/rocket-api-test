@@ -1,9 +1,6 @@
 use crate::users::user::{
     application::find::UserFinderService,
-    domain::{
-        dto::UserDto,
-        vo::{EmailVo, UsernameVo},
-    },
+    domain::{dto::UserDto, vo::UserSearchVo},
     infrastructure::persistence::repositories::interface::find::UserFinderRepository,
 };
 
@@ -20,8 +17,7 @@ impl<R: UserFinderRepository> UserFinderService for UserFinderServiceImpl<R> {
         self.repository.get_one_user(id)
     }
 
-    fn get_user_by_username_or_email(&self, username: UsernameVo, email: EmailVo) -> UserDto {
-        self.repository
-            .get_user_by_username_or_email(username, email)
+    fn get_user_by_username_or_email(&self, search: UserSearchVo) -> UserDto {
+        self.repository.get_user_by_username_or_email(search)
     }
 }
