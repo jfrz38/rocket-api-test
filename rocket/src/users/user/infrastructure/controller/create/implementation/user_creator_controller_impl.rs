@@ -7,7 +7,7 @@ use rocket::{
 use crate::users::user::{
     application::create::user_creator_service::UserCreatorService,
     domain::{
-        dto::{UserDto, UserResponseDto},
+        dto::{CreateUserRequestDto, UserDto, UserResponseDto},
         vo::{EmailVo, UsernameVo},
     },
     infrastructure::controller::create::UserCreatorController,
@@ -26,7 +26,7 @@ impl<S: UserCreatorService> UserCreatorController for UserCreatorControllerImpl<
 #[post("/", format = "application/json", data = "<user>")]
 pub fn create_user(
     user_creator_controller: &rocket::State<Box<dyn UserCreatorController>>,
-    user: Json<UserDto>,
+    user: Json<CreateUserRequestDto>,
 ) -> Result<Created<Json<UserResponseDto>>, BadRequest<String>> {
     let user = user.into_inner();
     let username = UsernameVo::new(user.username)

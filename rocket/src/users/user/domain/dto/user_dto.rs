@@ -1,7 +1,4 @@
-use rocket::serde::Serialize;
-use serde::Deserialize;
-
-#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct UserDto {
     pub username: String,
     pub password: String,

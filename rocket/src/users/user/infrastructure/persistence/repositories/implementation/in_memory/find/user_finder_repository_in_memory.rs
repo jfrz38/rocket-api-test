@@ -1,8 +1,5 @@
 use crate::users::user::{
-    domain::{
-        dto::UserDto,
-        vo::UserSearchVo,
-    },
+    domain::{dto::UserDto, vo::UserSearchVo},
     infrastructure::persistence::repositories::{
         implementation::in_memory::store::SharedUserStore, interface::find::UserFinderRepository,
     },
