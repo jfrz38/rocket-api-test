@@ -1,1 +1,1 @@
-pub mod stub;
+pub mod in_memory;

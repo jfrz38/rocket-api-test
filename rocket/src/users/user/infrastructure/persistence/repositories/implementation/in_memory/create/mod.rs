@@ -1,0 +1,2 @@
+pub mod user_creator_repository_in_memory;
+pub use user_creator_repository_in_memory::UserCreatorRepositoryInMemoryImpl;
