@@ -1,10 +1,17 @@
-use crate::users::user::{infrastructure::persistence::repositories::interface::find::UserFinderRepository, application::find::UserFinderService, domain::{vo::{UsernameVo, EmailVo}, dto::UserDto}};
+use crate::users::user::{
+    application::find::UserFinderService,
+    domain::{
+        dto::UserDto,
+        vo::{EmailVo, UsernameVo},
+    },
+    infrastructure::persistence::repositories::interface::find::UserFinderRepository,
+};
 
 pub struct UserFinderServiceImpl<R: UserFinderRepository> {
     pub repository: R,
 }
 
-impl <R: UserFinderRepository>UserFinderService for UserFinderServiceImpl<R> {
+impl<R: UserFinderRepository> UserFinderService for UserFinderServiceImpl<R> {
     fn get_users(&self) -> String {
         self.repository.get_users()
     }
@@ -14,6 +21,7 @@ impl <R: UserFinderRepository>UserFinderService for UserFinderServiceImpl<R> {
     }
 
     fn get_user_by_username_or_email(&self, username: UsernameVo, email: EmailVo) -> UserDto {
-        self.repository.get_user_by_username_or_email(username, email)
+        self.repository
+            .get_user_by_username_or_email(username, email)
     }
 }

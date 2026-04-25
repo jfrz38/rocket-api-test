@@ -1,4 +1,7 @@
-use crate::users::user::domain::{vo::{UsernameVo, EmailVo}, dto::UserDto};
+use crate::users::user::domain::{
+    dto::UserDto,
+    vo::{EmailVo, UsernameVo},
+};
 
 pub trait UserFinderService: Send + Sync {
     fn get_users(&self) -> String;
