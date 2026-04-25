@@ -11,18 +11,28 @@ The API is intentionally simple: its goal is not to solve a full business case, 
 - Try Rocket as a Rust web framework.
 - Practice a layered structure: domain, application, and infrastructure.
 - Use traits to decouple services, controllers, and repositories.
-- Keep persistence as a stub implementation to focus on the architecture.
+- Validate input through value objects that return Rust `Result` values.
+- Keep persistence in memory to focus on architecture and request/response flow.
 
 ## Endpoints
 
-| Method | Path | Description |
-| --- | --- | --- |
-| `GET` | `/` | Returns a test response from the user repository. |
-| `GET` | `/<id>` | Returns a test response for a user by id. |
-| `GET` | `/user/<username>` | Returns a test user from the username/email input. |
-| `POST` | `/` | Receives a user as JSON and returns its email. |
+| Method | Path | Success | Description |
+| --- | --- | --- | --- |
+| `GET` | `/` | `200 OK` | Returns all users. |
+| `GET` | `/<id>` | `200 OK` | Returns one user by position-based id. |
+| `GET` | `/user/<username-or-email>` | `200 OK` | Returns one user by username or email. |
+| `POST` | `/` | `201 Created` | Creates a user from a JSON request body. |
 
-Example body for `POST /`:
+Error responses:
+
+| Status | When |
+| --- | --- |
+| `400 Bad Request` | Invalid username/email input, or search value not found. |
+| `404 Not Found` | User id does not exist. |
+
+## Request Format
+
+`POST /`
 
 ```json
 {
@@ -32,10 +42,66 @@ Example body for `POST /`:
 }
 ```
 
-## Run
+## Response Format
+
+User responses do not expose the password.
+
+```json
+{
+  "username": "jose",
+  "email": "jose@example.com"
+}
+```
+
+List responses return an array of users.
+
+```json
+[
+  {
+    "username": "jose",
+    "email": "jose@example.com"
+  }
+]
+```
+
+## Examples
+
+Run the API:
 
 ```bash
 make local
+```
+
+Create a user:
+
+```bash
+curl -i -X POST http://localhost:8000/ \
+  -H "Content-Type: application/json" \
+  -d '{"username":"jose","password":"secret","email":"jose@example.com"}'
+```
+
+List users:
+
+```bash
+curl -i http://localhost:8000/
+```
+
+Find a user by id:
+
+```bash
+curl -i http://localhost:8000/1
+```
+
+Find a user by username:
+
+```bash
+curl -i http://localhost:8000/user/jose
+```
+
+Find a user by email:
+
+```bash
+curl -i http://localhost:8000/user/jose@example.com
 ```
 
 ## Tests
@@ -46,4 +112,4 @@ make test
 
 ## Note
 
-This repository is a technical demo. It does not include a real database or external persistence; the current repositories are stubs used to demonstrate the flow between layers.
+This repository is a technical demo. It uses in-memory persistence, so created users are kept only while the process is running.
