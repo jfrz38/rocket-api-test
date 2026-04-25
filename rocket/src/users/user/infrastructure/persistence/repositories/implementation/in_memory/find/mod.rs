@@ -1,0 +1,2 @@
+pub mod user_finder_repository_in_memory;
+pub use user_finder_repository_in_memory::UserFinderRepositoryInMemoryImpl;
