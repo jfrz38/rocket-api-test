@@ -10,8 +10,8 @@ use rocket_api::users::user::{
 struct UserCreatorRepositoryStub;
 
 impl UserCreatorRepository for UserCreatorRepositoryStub {
-    fn create_users(&self, user: UserDto) -> String {
-        format!("created: {}", user.email)
+    fn create_users(&self, user: UserDto) -> UserDto {
+        user
     }
 }
 
@@ -27,5 +27,12 @@ fn delegates_user_creation_to_repository() {
         email: String::from("jose@example.com"),
     });
 
-    assert_eq!(result, "created: jose@example.com");
+    assert_eq!(
+        result,
+        UserDto {
+            username: String::from("jose"),
+            password: String::from("secret"),
+            email: String::from("jose@example.com"),
+        }
+    );
 }

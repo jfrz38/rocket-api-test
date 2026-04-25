@@ -36,7 +36,7 @@ fn created_users_are_available_to_finder_repository() {
     let found =
         finder.get_user_by_username_or_email(UserSearchVo::new(String::from("jose")).unwrap());
 
-    assert_eq!(found, user("jose", "jose@example.com"));
+    assert_eq!(found, Some(user("jose", "jose@example.com")));
 }
 
 #[test]
@@ -53,7 +53,7 @@ fn finds_user_by_email() {
         UserSearchVo::new(String::from("rocket@example.com")).unwrap(),
     );
 
-    assert_eq!(found, user("rocket", "rocket@example.com"));
+    assert_eq!(found, Some(user("rocket", "rocket@example.com")));
 }
 
 #[test]
@@ -67,5 +67,11 @@ fn lists_created_users() {
     creator.create_users(user("jose", "jose@example.com"));
     creator.create_users(user("rocket", "rocket@example.com"));
 
-    assert_eq!(finder.get_users(), "jose, rocket");
+    assert_eq!(
+        finder.get_users(),
+        vec![
+            user("jose", "jose@example.com"),
+            user("rocket", "rocket@example.com")
+        ]
+    );
 }

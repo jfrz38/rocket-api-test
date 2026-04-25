@@ -10,15 +10,14 @@ pub struct UserCreatorRepositoryInMemoryImpl {
 }
 
 impl UserCreatorRepository for UserCreatorRepositoryInMemoryImpl {
-    fn create_users(&self, user: UserDto) -> String {
-        let email = user.email.clone();
+    fn create_users(&self, user: UserDto) -> UserDto {
         let mut users = self
             .store
             .lock()
             .expect("in-memory user store lock poisoned");
 
-        users.push(user);
+        users.push(user.clone());
 
-        email
+        user
     }
 }

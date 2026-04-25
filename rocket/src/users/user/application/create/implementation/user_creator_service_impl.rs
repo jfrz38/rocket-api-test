@@ -8,7 +8,7 @@ pub struct UserCreatorServiceImpl<R: UserCreatorRepository> {
 }
 
 impl<R: UserCreatorRepository> UserCreatorService for UserCreatorServiceImpl<R> {
-    fn create_user(&self, user: UserDto) -> String {
+    fn create_user(&self, user: UserDto) -> UserDto {
         self.repository.create_users(user)
     }
 }
