@@ -1,0 +1,2 @@
+pub mod user_finder_repository_stub;
+pub use user_finder_repository_stub::UserFinderRepositoryStubImpl;

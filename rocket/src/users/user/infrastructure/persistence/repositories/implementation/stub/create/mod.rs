@@ -1,0 +1,2 @@
+pub mod user_creator_repository_stub;
+pub use user_creator_repository_stub::UserCreatorRepositoryStubImpl;
